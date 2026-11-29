@@ -33,7 +33,7 @@
                             Add category</button>
                     </div>
                     <div class="category-grid" id="category-grid">
-                        <article class="category-card" th:each="category:${clist}">
+                        <article class="category-card" th:each="category:${cList}">
                             <div class="category-card-icon"><i class="bi" th:classappend="${category.icon}"></i></div>
                             <h3 th:text="${category.name}"></h3>
                             <p th:text="${category.description}"></p>

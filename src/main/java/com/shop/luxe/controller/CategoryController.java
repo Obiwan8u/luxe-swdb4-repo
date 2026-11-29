@@ -22,9 +22,7 @@ public class CategoryController {
 private CategoryRepository categoryRepository;
 
     @GetMapping("/categories")
-    public String getCategories(Model model) {
-        List <Category> clist= categoryRepository.findAll();// select * from category
-        model.addAttribute("clist", clist);
+    public String getCategories() {
         return "admin/categories";
     }
     @PostMapping("/category/save")
