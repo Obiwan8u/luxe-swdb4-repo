@@ -24,10 +24,6 @@ public class AdminController {
         return "admin/orders";
     }
 
-    @GetMapping("/products")
-    public String getProducts() {
-        return "admin/products";
-    }
 
     @GetMapping("/settings")
     public String getSettings() {
