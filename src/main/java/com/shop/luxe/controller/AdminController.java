@@ -1,0 +1,32 @@
+
+package com.shop.luxe.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+
+@Controller
+
+public class AdminController {
+
+    @GetMapping("/admin")
+    public String getIndex() {
+        return "admin/index";
+    }
+
+    @GetMapping("/customers")
+    public String getCustomers() {
+        return "admin/customers";
+    }
+
+    @GetMapping("/orders")
+    public String getOrders() {
+        return "admin/orders";
+    }
+
+
+    @GetMapping("/settings")
+    public String getSettings() {
+        return "admin/settings";
+    }
+}
