@@ -97,4 +97,11 @@ public class ProductController {
         productRepository.deleteById(id);
         return "redirect:/products";
     }
+
+    // view products
+    @GetMapping({"/shop","products.html"})
+    public String viewShop() {
+        return "user/products";
+    }
+    
 }
