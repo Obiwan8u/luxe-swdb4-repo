@@ -9,6 +9,7 @@ import java.nio.file.StandardCopyOption;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -91,17 +92,27 @@ public class ProductController {
 
         return "redirect:/products";
     }
-            //delete product
-    @GetMapping("/product/delete{id}")
-    public String deleteProduct(@PathVariable Integer id) {
+
+    //delete product by id
+    @GetMapping("/product/delete/{id}")
+    public String deleteProduct(@PathVariable Integer id){
         productRepository.deleteById(id);
+
         return "redirect:/products";
     }
 
-    // view products
-    @GetMapping({"/shop","products.html"})
-    public String viewShop() {
-        return "user/products";
+    //view products by user
+    @GetMapping({"/shop","/products.html"})
+    public String viewShop(){
+        return "user/products";//user/products.html
     }
-    
+
+    // view product details
+    @GetMapping({ "/product", "/product.html" })
+    public String viewSingleProduct(@RequestParam Integer id, Model model) {
+        System.out.println(id);
+        Product product = productRepository.findById(id).orElseThrow(null);
+        model.addAttribute("product", product);
+        return "user/product";
+    }
 }
